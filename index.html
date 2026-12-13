@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kyle Goucher: cloud computing student. Portfolio and online CV in a cloud-console style.">
+  <title>Kyle Goucher | Cloud Console</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="css/console.css?v=6" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+            aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <a class="brand" href="#home" aria-label="Back to console home">
+      <span class="brand-mark" id="brandInitials">KG</span>
+      <span class="brand-text d-none d-sm-inline">kyle<span class="brand-dim">.cloud</span></span>
+    </a>
+    <nav class="crumbs d-none d-md-flex" aria-label="Breadcrumb">
+      <span>Console</span><i class="bi bi-chevron-right"></i><span id="crumbSection">Home</span>
+    </nav>
+    <button class="cmd-trigger ms-auto" type="button" id="cmdTrigger" aria-label="Search the portfolio">
+      <i class="bi bi-search"></i><span class="d-none d-lg-inline">Search projects, skills, sections…</span>
+      <kbd class="d-none d-lg-inline">Ctrl K</kbd>
+    </button>
+    <button id="themeToggle" class="btn btn-icon" type="button" aria-label="Switch theme"
+            data-bs-toggle="tooltip" data-bs-placement="bottom" title="Toggle theme"><i class="bi bi-sun"></i></button>
+  </header>
+
+  <!-- ================= SIDEBAR (offcanvas on small screens) ================= -->
+  <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title h6 mb-0" id="sidebarLabel">Services</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <nav id="mainNav" class="side-nav nav flex-column" aria-label="Main navigation">
+        <span class="side-group">Overview</span>
+        <a class="nav-link" href="#home"><i class="bi bi-grid-1x2"></i>Console home</a>
+        <a class="nav-link" href="#about"><i class="bi bi-person-badge"></i>About</a>
+        <span class="side-group">Workloads</span>
+        <a class="nav-link" href="#education"><i class="bi bi-mortarboard"></i>Education</a>
+        <a class="nav-link" href="#projects"><i class="bi bi-boxes"></i>Projects</a>
+        <a class="nav-link" href="#experience"><i class="bi bi-briefcase"></i>Experience</a>
+        <a class="nav-link" href="#skills"><i class="bi bi-cpu"></i>Skills</a>
+        <span class="side-group">Support</span>
+        <a class="nav-link" href="#contact"><i class="bi bi-envelope-paper"></i>Contact</a>
+        <a class="nav-link" href="#gallery"><i class="bi bi-images"></i>Gallery</a>
+        <a class="nav-link" href="#hobbies"><i class="bi bi-controller"></i>Hobbies</a>
+      </nav>
+      <div class="side-status">
+        <div class="small text-muted-2" id="sideAvailability"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="console-main">
+    <!-- ================= 1. CONSOLE HOME (HERO) ================= -->
+    <header id="home" class="page hero">
+      <div class="page-head">
+        <p class="page-kicker mono">console / home</p>
+        <h1 class="visually-hidden">Kyle Goucher, Cloud Computing Student</h1>
+      </div>
+      <div class="row g-3">
+        <div class="col-12">
+          <div class="panel hero-panel h-100">
+            <div class="d-flex flex-column flex-sm-row gap-4 align-items-sm-center">
+              <div class="photo-ring">
+                <img src="assets/profile.jpg" alt="Photo of Kyle Goucher" class="profile-photo" id="profilePhoto"
+                     width="160" height="160" onerror="this.onerror=null;this.src='assets/profile.svg';">
+                <span class="photo-status" aria-hidden="true"></span>
+              </div>
+              <div class="min-w-0">
+                <span class="badge status-badge"><span class="status-dot"></span><span id="heroAvailability"></span></span>
+                <p class="display-name" id="heroName" role="heading" aria-level="2"></p>
+                <p class="hero-discipline" id="heroDiscipline"></p>
+                <p class="hero-typed mono" aria-live="polite"><span class="prompt-sign">$</span> <span id="typed"></span><span class="caret">▍</span></p>
+              </div>
+            </div>
+            <p class="hero-tagline mt-3" id="heroTagline"></p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <a href="#projects" class="btn btn-accent"><i class="bi bi-rocket-takeoff me-1"></i> View projects</a>
+              <button type="button" class="btn btn-outline-ink" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="bi bi-person-lines-fill me-1"></i> Contact details
+              </button>
+            </div>
+            <ul class="list-inline hero-social mt-3 mb-0" id="heroSocial"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links, like the "recently visited" row of a cloud console -->
+      <div class="quick-links mt-3">
+        <a href="#education" class="quick-link"><i class="bi bi-mortarboard"></i><span>Grades</span></a>
+        <a href="#projects" class="quick-link"><i class="bi bi-boxes"></i><span>Projects</span></a>
+        <a href="#experience" class="quick-link"><i class="bi bi-briefcase"></i><span>Internship</span></a>
+        <a href="#skills" class="quick-link"><i class="bi bi-cpu"></i><span>Skills</span></a>
+        <a href="#" class="quick-link" id="cvQuick" download><i class="bi bi-file-earmark-arrow-down"></i><span>CV</span></a>
+        <button type="button" class="quick-link" data-open-palette><i class="bi bi-command"></i><span>Search</span></button>
+      </div>
+    </header>
+
+    <!-- ================= 2. ABOUT ================= -->
+    <section id="about" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / about</p>
+        <h2>About me</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="panel h-100">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-person-badge"></i>Account overview</h3></div>
+            <p class="lead">I'm a final-year Cloud Computing student at Technological University Dublin, with hands-on
+              experience of AWS, Docker and Linux from coursework and my own projects.</p>
+            <p>My on-campus internship took me further into cloud, Linux, virtualisation, networking and automation, working
+              towards AWS and Azure certifications. Outside college I like building things that work end to end, from
+              Hyper-V clusters and virtualised storage to Tableau dashboards and Cisco networks.</p>
+            <p>I have also worked in my family's roofing and building business since 2018. On site I lead the team, deal directly with clients
+              and plan around deadlines, and I'm trusted with strategic and financial decisions for the business. I'm now
+              looking for a role in the IT industry where I can put my technical skills to use and keep building on them.</p>
+            <a class="btn btn-outline-ink btn-sm mt-1" id="cvLink" href="#" download><i class="bi bi-download me-1"></i> Download CV</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-speedometer2"></i>Metrics</h3><span class="small text-muted-2 mono">last 4 years</span></div>
+            <div class="row g-2" id="statsRow">
+              <div class="col-6"><div class="stat-card"><span class="stat-label">Projects</span><span class="stat-num" data-count="0" id="statProjects">0</span><span class="stat-spark s1"></span></div></div>
+              <div class="col-6"><div class="stat-card"><span class="stat-label" id="statAvgLabel">Average grade</span><span class="stat-num" data-count="0" id="statAvg" data-suffix="%">0</span><span class="stat-spark s2"></span></div></div>
+              <div class="col-6"><div class="stat-card"><span class="stat-label">Modules completed</span><span class="stat-num" data-count="0" id="statModules">0</span><span class="stat-spark s3"></span></div></div>
+              <div class="col-6"><div class="stat-card"><span class="stat-label">Public repos</span><span class="stat-num" data-count="0" id="statRepos">0</span><span class="stat-spark s4"></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. EDUCATION ================= -->
+    <section id="education" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / education</p>
+        <h2>Education</h2>
+        <p class="page-intro">BSc (Hons) in Cloud Computing at TU Dublin. Pick a year to see each module and grade.</p>
+      </div>
+      <ul class="nav nav-tabs console-tabs" id="eduTabs" role="tablist"></ul>
+      <div class="tab-content" id="eduTabContent"></div>
+      <p class="small text-muted-2 mt-3 mb-0">
+        <i class="bi bi-info-circle me-1"></i>
+        Bands: 70%+ First Class Honours · 60–69% Second Class Honours, Grade 1 · 50–59% Second Class Honours, Grade 2 · 40–49% Pass.
+      </p>
+    </section>
+
+    <!-- ================= 4. PROJECTS ================= -->
+    <section id="projects" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / projects</p>
+        <h2>Projects</h2>
+        <p class="page-intro">Work from 2nd, 3rd and 4th year. Filter by year, search by tech, or open one for the full write-up.</p>
+      </div>
+      <div class="panel toolbar-panel mb-3">
+        <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+          <div class="btn-group filter-group" role="group" aria-label="Filter projects by year" id="projectFilters">
+            <button type="button" class="btn active" data-filter="all">All</button>
+            <button type="button" class="btn" data-filter="4">4th year</button>
+            <button type="button" class="btn" data-filter="3">3rd year</button>
+            <button type="button" class="btn" data-filter="2">2nd year</button>
+            <button type="button" class="btn" data-filter="personal">Personal</button>
+          </div>
+          <div class="search-wrap">
+            <i class="bi bi-funnel"></i>
+            <input type="search" class="form-control" id="projectSearch" placeholder="Filter by name or tech…" aria-label="Search projects">
+          </div>
+        </div>
+      </div>
+      <div class="row g-3" id="projectGrid" aria-live="polite"></div>
+      <p class="text-center text-muted-2 py-5 d-none" id="noProjects">No projects match that filter.</p>
+
+      <!-- Live GitHub feed (dynamic content from the GitHub API) -->
+      <div class="panel github-feed mt-3">
+        <div class="panel-head">
+          <h3 class="panel-title"><i class="bi bi-github"></i>Activity · latest on GitHub</h3>
+          <a class="small link-accent" id="githubProfileLink" href="#" target="_blank" rel="noopener">View profile <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="list-group list-group-flush" id="repoList">
+          <div class="list-group-item placeholder-glow"><span class="placeholder col-6"></span></div>
+          <div class="list-group-item placeholder-glow"><span class="placeholder col-4"></span></div>
+          <div class="list-group-item placeholder-glow"><span class="placeholder col-5"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. EXPERIENCE ================= -->
+    <section id="experience" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / experience</p>
+        <h2>Internship &amp; experience</h2>
+      </div>
+      <div class="timeline" id="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-card">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+              <div><h3>On-Campus Intern</h3><div class="tl-company">TU Dublin On-Campus Internship Programme</div></div>
+              <div class="text-md-end"><div class="tl-dates">Feb – Jun 2026</div><span class="badge year-badge">Internship (Year 3)</span></div>
+            </div>
+            <ul>
+              <li>Completed a structured industry-focused programme in place of an external work placement, covering cloud, infrastructure, automation, AI and design.</li>
+              <li>Prepared for industry certifications from AWS and Microsoft Azure alongside hands-on labs.</li>
+              <li>Worked in internship groups on practical challenges, including the Applegreen IT Business Challenge.</li>
+              <li>Built professional and human skills: communication, teamwork and workplace readiness.</li>
+            </ul>
+            <h4 class="tl-tracks-title">Courses on the programme</h4>
+            <div class="row g-3">
+              <div class="col-md-6 col-xl-4">
+                <div class="track-group">
+                  <div class="track-group-name">Cloud &amp; certification</div>
+                  <ul class="list-unstyled mb-0">
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>AWS AI Practitioner (AIF-C01) exam prep course</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Azure Administrator (AZ-104) course</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>AWS Certification Classes</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div class="track-group">
+                  <div class="track-group-name">Infrastructure &amp; networking</div>
+                  <ul class="list-unstyled mb-0">
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Red Hat Linux Track</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Virtualisation and Private Cloud</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Cisco Networking</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div class="track-group">
+                  <div class="track-group-name">Automation &amp; AI</div>
+                  <ul class="list-unstyled mb-0">
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Robotic Process Automation</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>AI at Work</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div class="track-group">
+                  <div class="track-group-name">Design &amp; business</div>
+                  <ul class="list-unstyled mb-0">
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>UX Design</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Applegreen IT Business Challenge</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6 col-xl-4">
+                <div class="track-group">
+                  <div class="track-group-name">Professional development</div>
+                  <ul class="list-unstyled mb-0">
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Human Skills</li>
+                    <li class="track-item"><i class="bi bi-check-circle-fill text-success"></i>Professional Skills</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-card">
+            <div class="d-flex flex-wrap justify-content-between gap-2">
+              <div><h3>Roofer and Builder</h3><div class="tl-company">Tony Goucher Roofing and Building Ltd</div></div>
+              <div class="text-md-end"><div class="tl-dates">2018 – present</div><span class="badge year-badge">Family business</span></div>
+            </div>
+            <ul>
+              <li>Install slate, tile and torch-on waterproofing systems.</li>
+              <li>Lead and coordinate the team on site.</li>
+              <li>Deal directly with new clients and make sure each job meets their specific requirements.</li>
+              <li>Plan work around deadlines so jobs finish without costly delays.</li>
+              <li>Trusted with strategic and financial decisions for the business.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Industry challenge feature -->
+      <div class="panel challenge-card reveal mt-3">
+        <div class="row g-3 g-lg-4 align-items-center">
+          <div class="col-sm-7">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <span class="challenge-logo"><img src="assets/applegreen-logo.png" alt="Applegreen logo" width="98" height="32"></span>
+              <span class="badge year-badge">Industry challenge</span>
+            </div>
+            <h3>Applegreen IT Business Challenge</h3>
+            <p>Applegreen asked how to keep the IT running across its 120+ sites. My team of four proposed a platform that spots problems early, fixes simple ones itself and alerts people about the rest.</p>
+            <ul class="challenge-points">
+              <li><i class="bi bi-broadcast"></i>Real-time monitoring and AI forecasting on Azure</li>
+              <li><i class="bi bi-arrow-repeat"></i>Automatic fixes, tickets and escalation</li>
+              <li><i class="bi bi-person-check"></i><span><strong>My part:</strong> scalability and future features</span></li>
+            </ul>
+            <button class="btn btn-accent btn-sm" id="challengeBtn" type="button"><i class="bi bi-diagram-3 me-1"></i> See our solution</button>
+          </div>
+          <div class="col-sm-5">
+            <button class="challenge-figure" id="challengeFigure" type="button" aria-label="Open the Applegreen platform diagram">
+              <img class="img-fluid" src="assets/applegreen-platform.jpg" alt="Applegreen Unified Operations Platform diagram" width="1536" height="1024" loading="lazy">
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. SKILLS & ACHIEVEMENTS ================= -->
+    <section id="skills" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / skills</p>
+        <h2>Skills &amp; achievements</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-xl-7">
+          <div class="row g-3" id="skillGroups">
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-cloud"></i>Cloud</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">AWS (EC2, S3)</span>
+                  <span class="tech-tag">AWS Academy</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-code-slash"></i>Programming &amp; web</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">JavaScript</span>
+                  <span class="tech-tag">Java</span>
+                  <span class="tech-tag">HTML</span>
+                  <span class="tech-tag">CSS</span>
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">Bootstrap</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-database"></i>Databases</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">Oracle SQL</span>
+                  <span class="tech-tag">MongoDB</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-hdd-stack"></i>Systems</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">Linux</span>
+                  <span class="tech-tag">Docker</span>
+                  <span class="tech-tag">VirtualBox</span>
+                  <span class="tech-tag">TrueNAS</span>
+                  <span class="tech-tag">Hyper-V</span>
+                  <span class="tech-tag">Windows Server</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-diagram-3"></i>Networking</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">Cisco Networking Academy</span>
+                  <span class="tech-tag">Packet Tracer</span>
+                  <span class="tech-tag">Routing &amp; switching</span>
+                  <span class="tech-tag">MQTT</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="skill-group reveal">
+                <h3 class="skill-group-name"><i class="bi bi-tools"></i>Tools</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tech-tag">Git</span>
+                  <span class="tech-tag">GitHub</span>
+                  <span class="tech-tag">Visual Studio Code</span>
+                  <span class="tech-tag">Tableau</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel mt-3">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-people"></i>Soft skills</h3></div>
+            <div class="d-flex flex-wrap gap-2" id="softSkills">
+              <span class="soft-chip">Team leadership</span>
+              <span class="soft-chip">Client communication</span>
+              <span class="soft-chip">Planning to deadlines</span>
+              <span class="soft-chip">Decision making</span>
+              <span class="soft-chip">Problem solving</span>
+              <span class="soft-chip">Teamwork</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5">
+          <div class="panel h-100">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-trophy"></i>Achievements</h3></div>
+            <div class="d-grid gap-2" id="achievements">
+              <div class="ach-card reveal">
+                <span class="ach-icon"><i class="bi bi-trophy"></i></span>
+                <div><h4>AWS Jam Day</h4><p>Competed against other students to solve real AWS problems against the clock in a points-based format.</p></div>
+              </div>
+              <div class="ach-card reveal">
+                <span class="ach-icon"><i class="bi bi-terminal"></i></span>
+                <div><h4>Red Hat Linux Track</h4><p>Completed the full Red Hat Linux track on the on-campus internship.</p></div>
+              </div>
+              <div class="ach-card reveal">
+                <span class="ach-icon"><i class="bi bi-people"></i></span>
+                <div><h4>Leading a team since 2018</h4><p>Coordinate the crew on site and deal directly with clients for my family&#39;s roofing and building business.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel mt-3">
+        <div class="panel-head">
+          <h3 class="panel-title"><i class="bi bi-patch-check"></i>Badges &amp; certifications</h3>
+          <a class="small link-accent" id="credlyLink" href="https://www.credly.com/users/kyle-goucher-capocci" target="_blank" rel="noopener">Verify on Credly <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <h4 class="ls-wide mb-2">Earned badges</h4>
+            <div class="row g-2" id="badgeList">
+              <div class="col-sm-6">
+                <a class="badge-card" href="https://www.credly.com/users/kyle-goucher-capocci" target="_blank" rel="noopener">
+                  <img src="assets/badges/aws-cloud-operations.png" alt="AWS Academy Graduate: Cloud Operations badge" width="64" height="64" loading="lazy">
+                  <div><div class="badge-title">AWS Academy Graduate: Cloud Operations</div><div class="badge-meta">Amazon Web Services · Nov 2026</div></div>
+                </a>
+              </div>
+              <div class="col-sm-6">
+                <a class="badge-card" href="https://www.credly.com/users/kyle-goucher-capocci" target="_blank" rel="noopener">
+                  <img src="assets/badges/aws-cloud-quest-genai.png" alt="AWS Cloud Quest: Generative AI Practitioner badge" width="64" height="64" loading="lazy">
+                  <div><div class="badge-title">AWS Cloud Quest: Generative AI Practitioner</div><div class="badge-meta">Amazon Web Services · May 2026</div></div>
+                </a>
+              </div>
+              <div class="col-sm-6">
+                <a class="badge-card" href="https://www.credly.com/users/kyle-goucher-capocci" target="_blank" rel="noopener">
+                  <img src="assets/badges/aws-genai-foundations.png" alt="AWS Academy Graduate: Generative AI Foundations badge" width="64" height="64" loading="lazy">
+                  <div><div class="badge-title">AWS Academy Graduate: Generative AI Foundations</div><div class="badge-meta">Amazon Web Services · Mar 2026</div></div>
+                </a>
+              </div>
+              <div class="col-sm-6">
+                <a class="badge-card" href="https://www.credly.com/users/kyle-goucher-capocci" target="_blank" rel="noopener">
+                  <img src="assets/badges/cisco-intro-iot.png" alt="Introduction to IoT badge" width="64" height="64" loading="lazy">
+                  <div><div class="badge-title">Introduction to IoT</div><div class="badge-meta">Cisco Networking Academy · Sep 2025</div></div>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <h4 class="ls-wide mb-2">Exams in progress</h4>
+            <ul class="list-unstyled d-grid gap-2 mb-0" id="certGoals">
+              <li class="goal-item"><i class="bi bi-hourglass-split"></i>
+                <div><div class="badge-title">AWS Certified AI Practitioner <span class="module-code">AIF-C01</span></div><div class="badge-meta">Course complete · exam planned</div></div>
+              </li>
+              <li class="goal-item"><i class="bi bi-hourglass-split"></i>
+                <div><div class="badge-title">Microsoft Certified: Azure Administrator Associate <span class="module-code">AZ-104</span></div><div class="badge-meta">Course complete · exam planned</div></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. CONTACT ================= -->
+    <section id="contact" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / support</p>
+        <h2>Get in touch</h2>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-5">
+          <div class="panel h-100">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-headset"></i>Support centre</h3></div>
+            <p>Hiring, collaborating, or just want to talk tech? Open a ticket and I'll get back to you.</p>
+            <ul class="list-unstyled contact-list" id="contactList"></ul>
+            <button type="button" class="btn btn-accent btn-sm mt-1" data-bs-toggle="modal" data-bs-target="#contactModal">
+              <i class="bi bi-card-text me-1"></i> Open contact card
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="panel h-100">
+            <div class="panel-head"><h3 class="panel-title"><i class="bi bi-ticket-perforated"></i>Create a ticket</h3><span class="small text-muted-2 mono">opens your email app</span></div>
+            <form id="contactForm" class="contact-form needs-validation" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="cfName" class="form-label">Name</label>
+                  <input type="text" class="form-control" id="cfName" required minlength="2" autocomplete="name">
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="cfEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="cfEmail" required autocomplete="email">
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfReason" class="form-label">Ticket type</label>
+                  <select class="form-select" id="cfReason" required>
+                    <option value="" selected disabled>Choose one…</option>
+                    <option>Job opportunity</option>
+                    <option>Internship</option>
+                    <option>Project collaboration</option>
+                    <option>Something else</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose a ticket type.</div>
+                </div>
+                <div class="col-12">
+                  <label for="cfMessage" class="form-label d-flex justify-content-between">
+                    <span>Message</span><span class="small char-count mono" id="charCount">0 / 500</span>
+                  </label>
+                  <textarea class="form-control" id="cfMessage" rows="5" required minlength="20" maxlength="500"></textarea>
+                  <div class="invalid-feedback">Your message needs at least 20 characters.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-accent w-100"><i class="bi bi-send me-1"></i> Submit ticket</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. GALLERY ================= -->
+    <section id="gallery" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / gallery</p>
+        <h2>Gallery</h2>
+        <p class="page-intro">Snapshots from my projects, my roofing work and golf. Click one to enlarge it, then use the arrow keys or swipe.</p>
+      </div>
+      <div class="btn-group filter-group flex-wrap mb-3" role="group" aria-label="Filter photos" id="galleryFilters"></div>
+      <div class="row g-3" id="galleryGrid"></div>
+    </section>
+
+    <!-- ================= 9. HOBBIES ================= -->
+    <section id="hobbies" class="page">
+      <div class="section-head page-head">
+        <p class="page-kicker mono">console / hobbies</p>
+        <h2>Hobbies &amp; interests</h2>
+      </div>
+      <div class="row g-3 justify-content-center" id="hobbyGrid">
+        <div class="col-sm-6 col-lg-4">
+          <div class="hobby-card reveal"><i class="bi bi-person-arms-up"></i>
+            <h3>Gym</h3>
+            <p>Training regularly keeps me disciplined and gives me a clear head for study and work.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="hobby-card reveal"><i class="bi bi-controller"></i>
+            <h3>Gaming</h3>
+            <p>I enjoy playing games and I&#39;m interested in the technology and servers that run them.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="hobby-card reveal"><i class="bi bi-flag-fill"></i>
+            <h3>Golf</h3>
+            <p>I&#39;m a member of Newlands Golf Club. A round of golf is a good way to switch off and spend a few hours outdoors.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="hobby-card reveal"><i class="bi bi-car-front-fill"></i>
+            <h3>Cars</h3>
+            <p>I follow the car world and like learning how engines and modern vehicle technology work.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="hobby-card reveal"><i class="bi bi-activity"></i>
+            <h3>Neuroscience</h3>
+            <p>I did a course in cognitive behavioural therapy (CBT) and I&#39;ve been very interested in how the brain works ever since.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>&copy; <span id="year"></span> <span id="footerName"></span> · Built with Bootstrap 5</span>
+    </footer>
+  </main>
+
+  <button id="toTop" class="to-top" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- ================= COMMAND PALETTE ================= -->
+  <div class="modal fade" id="paletteModal" tabindex="-1" aria-labelledby="paletteLabel" aria-hidden="true">
+    <div class="modal-dialog palette-dialog">
+      <div class="modal-content palette">
+        <h2 class="visually-hidden" id="paletteLabel">Search the portfolio</h2>
+        <div class="palette-search">
+          <i class="bi bi-search"></i>
+          <input type="text" id="paletteInput" placeholder="Search projects, skills, sections or actions…" autocomplete="off"
+                 spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-label="Search">
+          <kbd>Esc</kbd>
+        </div>
+        <ul class="palette-list" id="paletteList" role="listbox" aria-label="Results"></ul>
+        <div class="palette-foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="modal fade lightbox" id="lightbox" tabindex="-1" aria-label="Photo viewer" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <div class="modal-body p-0 position-relative">
+          <button type="button" class="btn-close btn-close-white lb-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <img id="lbImage" class="lb-image" alt="">
+          <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><i class="bi bi-chevron-left"></i></button>
+          <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><i class="bi bi-chevron-right"></i></button>
+        </div>
+        <div class="lb-footer d-flex justify-content-between align-items-center">
+          <span id="lbCaption"></span><span class="mono small" id="lbCount"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CONTACT MODAL ================= -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content contact-card">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="contactModalLabel">Contact details</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="brand-mark brand-mark-lg" id="modalInitials">KG</span>
+            <div>
+              <div class="fw-semibold" id="modalName"></div>
+              <div class="small text-muted-2" id="modalDiscipline"></div>
+            </div>
+          </div>
+          <ul class="list-group list-group-flush" id="modalContactList"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-ink" data-bs-dismiss="modal">Close</button>
+          <a class="btn btn-accent" id="modalEmailBtn" href="#"><i class="bi bi-envelope me-1"></i> Email me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROJECT DETAIL MODAL ================= -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <span class="badge year-badge mb-2" id="pmYear"></span>
+            <h2 class="modal-title h4" id="projectModalLabel"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="pm-embed d-none mb-3" id="pmEmbedWrap">
+            <iframe id="pmEmbed" title="Live interactive dashboard" src="about:blank" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <figure class="pm-figure d-none" id="pmFigure">
+            <a id="pmImageLink" href="#" target="_blank" rel="noopener" title="Open full size">
+              <img id="pmImage" class="img-fluid" alt="">
+            </a>
+            <figcaption class="small text-muted-2 mt-2"><i class="bi bi-zoom-in me-1"></i>Click the image to open it full size.</figcaption>
+          </figure>
+          <p id="pmDetails"></p>
+          <div class="d-none" id="pmStepsWrap">
+            <h3 class="h6 text-uppercase ls-wide mt-4" id="pmStepsTitle">Steps</h3>
+            <ol class="pm-steps" id="pmSteps"></ol>
+          </div>
+          <h3 class="h6 text-uppercase ls-wide mt-4">Built with</h3>
+          <div class="d-flex flex-wrap gap-2" id="pmTech"></div>
+        </div>
+        <div class="modal-footer" id="pmLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOASTS ================= -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-check-circle-fill text-success me-2"></i>
+        <strong class="me-auto" id="toastTitle">Done</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastBody"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js?v=16"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/console.js?v=4"></script>
+</body>
+</html>
